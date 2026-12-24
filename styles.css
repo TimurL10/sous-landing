@@ -91,7 +91,6 @@
 }
 
 /* Carry the dash controls through the service sections. */
-:root { --race: Unbounded, Arial, sans-serif }
 .section-pad h2 { font-style: italic; letter-spacing: -.045em }
 .eyebrow-line {
   height: 12px;
