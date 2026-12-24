@@ -3,54 +3,172 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0604">
+  <meta name="theme-color" content="#080b11">
   <meta name="description" content="СОУС — национальная экосистема автоуслуг. Подбор проверенных автомоек и детейлинг-студий, прозрачная цена и поддержка в спорных ситуациях.">
   <title>СОУС — автоуслуги, которым можно доверять</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/cockpit.webp" as="image" media="(min-width: 601px)">
+  <link rel="preload" href="assets/cockpit-portrait.webp" as="image" media="(max-width: 600px)">
+  <link rel="preload" href="assets/cluster.webp" as="image">
+  <link rel="preload" href="assets/instruments.webp" as="image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:title" content="СОУС — автомойки и детейлинг поблизости">
   <meta property="og:description" content="Подбор проверенных исполнителей по району, времени и цене.">
-  <meta property="og:image" content="assets/hero-car.jpg">
+  <meta property="og:image" content="assets/dashboard.jpg">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="cockpit.css">
+  <link rel="stylesheet" href="motion.css">
   <script defer src="landing.js"></script>
+  <script defer src="motion.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержимому</a>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="СОУС — наверх страницы"><span class="brand-mark">С<span class="brand-o">О</span>УС</span><span class="brand-caption">национальная экосистема<br>автоуслуг</span></a>
-      <nav class="desktop-nav" aria-label="Главная навигация">
-        <a href="#how-it-works">Как это работает</a><a href="#trust">Гарантии</a><a href="#benefits">Выгода</a><a href="#options">Возможности</a>
-      </nav>
-      <a class="header-cta" href="https://shmemka.github.io/sous/orders/#/new" data-goal="cta_orders">Подобрать услугу <span aria-hidden="true">↗</span></a>
-      <details class="mobile-menu"><summary aria-label="Меню"><span></span><span></span><span></span></summary><nav aria-label="Мобильная навигация"><a href="#how-it-works">Как это работает</a><a href="#trust">Гарантии</a><a href="#benefits">Выгода</a><a href="#options">Возможности</a><a href="https://shmemka.github.io/sous/orders/#/new" data-goal="cta_orders">Подобрать услугу</a></nav></details>
-    </div>
-  </header>
-
+  <div class="lap-progress" aria-hidden="true"></div>
   <main id="main" tabindex="-1">
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero-image" role="img" aria-label="Чёрный автомобиль в студии детейлинга"></div>
-      <div class="hero-shade"></div>
-      <div class="container hero-content">
-        <div class="eyebrow light"><span class="eyebrow-line"></span>ДЛЯ АВТОВЛАДЕЛЬЦЕВ</div>
-        <h1 id="hero-title">Нужны услуги автомойки<br> и детейлинга <em>поблизости?</em></h1>
-        <p class="hero-lead">Один звонок или сообщение — и мы найдём лучшего исполнителя рядом с домом или работой. С понятной ценой и гарантией. Если что-то пойдёт не так, разберёмся за вас в рамках закона.</p>
-        <div class="hero-actions"><a class="button button-red" href="https://shmemka.github.io/sous/orders/#/new" data-goal="cta_orders">Заказать подбор исполнителя <span aria-hidden="true">↗</span></a><a class="text-link light-link" href="#how-it-works">Узнать, как это работает <span aria-hidden="true">↓</span></a></div>
-        <div class="hero-foot"><span>ПРОВЕРЕННЫЕ ИСПОЛНИТЕЛИ</span><span class="hero-foot-rule"></span><span>ПОНЯТНАЯ ЦЕНА</span><span class="hero-foot-rule"></span><span>ПОДДЕРЖКА В СПОРАХ</span></div>
+    <section class="cockpit" id="top" aria-labelledby="hero-title">
+      <div class="track" aria-hidden="true"><canvas class="windshield"></canvas></div>
+      <header class="pit-bar">
+        <a class="wordmark" href="#top" aria-label="СОУС — наверх страницы"><i></i>СОУС</a>
+        <div class="instruments">
+          <time class="clock" aria-label="Местное время"></time>
+          <button type="button" class="motion-control" hidden aria-label="Отключить анимацию" title="Отключить анимацию">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause-icon" d="M8 5v14m8-14v14"/><path class="play-icon" d="M6 4l13 8-13 8z"/></svg>
+          </button>
+          <button type="button" class="lights" aria-pressed="false" aria-label="Дальний свет" title="Дальний свет" hidden>
+            <svg viewBox="0 0 28 24" aria-hidden="true"><path d="M13 4q13 0 13 8t-13 8q-4-8 0-16ZM2 6h6M1 10h6M1 14h6M2 18h6"/></svg>
+          </button>
+          <details class="mobile-menu">
+            <summary aria-label="Меню"><span class="menu-caption">Меню</span><span class="menu-icon"></span></summary>
+            <nav aria-label="Меню">
+              <a href="#how-it-works">Как это работает</a>
+              <a href="#concierge">Консьерж-сервис</a>
+              <a href="#trust">Гарантии</a>
+              <a href="#benefits">Выгода</a>
+              <a href="#options">Возможности</a>
+              <a href="#faq">Частые вопросы</a>
+              <a href="https://shmemka.github.io/sous/contacts/" data-goal="cta_contacts">Контакты ↗</a>
+            </nav>
+          </details>
+        </div>
+      </header>
+
+      <div class="pitch">
+        <h1 id="hero-title">Автомойки <span>и детейлинг</span></h1>
+        <p>Подберём проверенный сервис рядом с вами</p>
+      </div>
+
+      <div class="dashboard">
+        <div class="cluster" role="group" aria-label="Приборы гоночной машины">
+          <span class="shift" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <svg width="0" height="0" aria-hidden="true">
+            <defs>
+              <linearGradient id="lcd-ink" x2="0" y2="1">
+                <stop stop-color="#111723"/>
+                <stop offset=".55" stop-color="#33445b"/>
+                <stop offset="1" stop-color="#192333"/>
+              </linearGradient>
+              <clipPath id="hood-outline" clipPathUnits="objectBoundingBox">
+                <path d="M0 .57C.044 .25 .277 0 .50 0S.96 .236 1 .64V.82Q.984 1 .89 1H.11Q.023 .99 0 .83Z"/>
+              </clipPath>
+            </defs>
+          </svg>
+          <button type="button" class="gauge oil-heat" aria-label="Показать температуру масла" title="Температура масла">
+            <svg class="scale" viewBox="-150 -150 300 300" aria-hidden="true">
+              <g class="marks"></g>
+              <path class="symbol" d="M-59 83h11l7 6h21l18-11 5 5-18 17h-30l-14-12ZM-41 80h14m-7 0v9m38-2q8 11 0 11t0-11"/>
+              <text class="unit" x="-27" y="48">°C</text>
+            </svg>
+          </button>
+          <button type="button" class="gauge speed" aria-label="Разогнать спидометр" title="Разогнать спидометр">
+            <svg class="scale" viewBox="-150 -150 300 300" aria-hidden="true">
+              <g class="marks"></g>
+              <text class="unit" x="-10" y="-32">KM/H</text>
+              <path class="lcd" d="M-66 87Q0 41 66 87L51 116Q0 139-51 116Z"/>
+              <text class="trip screen" y="93">0000.0</text>
+              <text class="mini screen" y="113">TRIP  KM</text>
+            </svg>
+          </button>
+          <button type="button" class="gauge tach" aria-label="Дать газу" title="Дать газу">
+            <svg class="scale" viewBox="-150 -150 300 300" aria-hidden="true">
+              <g class="marks"></g>
+              <text class="dial-brand" x="-8" y="-37">СОУС</text>
+              <text class="unit" y="-21">1/min × 1000</text>
+              <path class="lcd" d="M-87 67Q0 4 87 67L68 106Q0 154-68 106Z"/>
+              <text class="screen" y="78"><tspan class="readout">0</tspan><tspan class="speed-unit" dx="4">км/ч</tspan></text>
+              <path class="beam-indicator" d="M-39 90q16 0 16 8t-16 8q-4-8 0-16Zm-12 2h7m-8 4h7m-7 4h7m-6 4h7"/>
+              <text class="screen status" y="104">1200 об/мин</text>
+            </svg>
+          </button>
+          <button type="button" class="gauge auxiliary" aria-label="Дальний свет" aria-pressed="false" title="Дальний свет">
+            <svg class="scale" viewBox="-150 -150 300 300" aria-hidden="true">
+              <g class="marks"></g>
+              <path class="symbol" d="M-18-51v-17a3 3 0 0 1 6 0v17a6 6 0 1 1-6 0M-12-66h6m-6 6h6m-6 6h6M-29-37q4-3 8 0t8 0t8 0"/>
+              <path class="symbol" transform="translate(-10 25)" d="M37 20v-24h14v24m-17 0h20M37 6h14m0 1q5-1 5 6t6 0V0l-6-6"/>
+              <path class="lcd" d="M-66 87Q0 41 66 87L51 116Q0 139-51 116Z"/>
+              <text class="screen dial-time" y="94"></text>
+              <text class="screen mini dial-date" y="114"></text>
+            </svg>
+          </button>
+          <button type="button" class="gauge oil-pressure" aria-label="Показать давление масла" title="Давление масла">
+            <svg class="scale" viewBox="-150 -150 300 300" aria-hidden="true">
+              <g class="marks"></g>
+              <path class="symbol" transform="translate(-8 -4)" d="M-5 83H6l7 6h21l18-11 5 5-18 17H9L-5 88ZM13 80h14m-7 0v9m38-2q8 11 0 11t0-11"/>
+              <text class="unit" x="26" y="48">bar</text>
+            </svg>
+          </button>
+        </div>
+        <div class="controls">
+          <a class="ignition" href="https://shmemka.github.io/sous/orders/#/new" data-goal="cta_orders" aria-label="Подобрать услугу — открыть форму заявки">
+            <span class="bezel" aria-hidden="true">
+              <span class="start">Engine<strong>Start</strong></span>
+            </span>
+            <span class="start-label">Подобрать услугу</span>
+          </a>
+
+          <nav class="switches" aria-label="Панель управления">
+            <a href="#how-it-works">
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 22v-6a13 13 0 1 1 26 0v6l-3 3H6ZM16 6v3M6 16h3m14 0h3m-17-7 2 2m4 8 7-10"/><circle cx="15" cy="19" r="2"/></svg>
+              Как работает
+            </a>
+            <a href="#trust">
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 5 6v8q0 9 11 15 11-6 11-15V6zM11 15l4 4 7-8"/></svg>
+              Гарантии
+            </a>
+            <a href="#benefits">
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 25 25 7"/><circle cx="10" cy="10" r="4"/><circle cx="22" cy="22" r="4"/></svg>
+              Выгода
+            </a>
+            <a href="#options">
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 8h6m6 0h12M4 16h15m6 0h3M4 24h4m6 0h14"/><circle cx="13" cy="8" r="3"/><circle cx="22" cy="16" r="3"/><circle cx="11" cy="24" r="3"/></svg>
+              Возможности
+            </a>
+            <a href="#concierge">
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 18v-3a12 12 0 0 1 24 0v7q0 6-10 6h-3M4 14h5v9H6q-2 0-2-2zM28 14h-5v9h5"/></svg>
+              Консьерж
+            </a>
+            <a href="#faq">
+              <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13"/><path d="M12 12a4 4 0 1 1 6 3.5q-2 1-2 4M16 23v.5"/></svg>
+              Вопросы
+            </a>
+          </nav>
+        </div>
       </div>
     </section>
 
+    <a class="return-dash" href="#top" title="К приборам" aria-label="Вернуться к приборам" hidden>
+      <svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 24a13 13 0 1 1 22 0M16 7v2M6 16h2m16 0h2M9 10l1 1m13-1-1 1"/>
+        <path stroke="#ff404a" stroke-width="2.6" d="M16 26V14m-5 5 5-5 5 5"/>
+      </svg>
+    </a>
     <section class="intro section-pad" id="how-it-works" aria-labelledby="intro-title">
       <div class="container">
         <div class="section-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span>КАК РАБОТАЕТ ПОДБОР</p><h2 id="intro-title">Всё начинается<br>с вашего запроса.</h2></div><p class="section-intro">СОУС берёт на себя поиск, проверку и сложные вопросы. Вам остаётся выбрать подходящий вариант.</p></div>
         <div class="steps">
-          <article class="step"><span class="step-num">01</span><div class="step-icon" aria-hidden="true">✳</div><h3>Расскажите, что нужно</h3><p>Заявка в удобной форме: мойка, детейлинг, удобное время и район.</p></article>
-          <article class="step"><span class="step-num">02</span><div class="step-icon" aria-hidden="true">◎</div><h3>Получите варианты</h3><p>Менеджер вручную подберёт исполнителей по локации, времени и цене.</p></article>
-          <article class="step"><span class="step-num">03</span><div class="step-icon" aria-hidden="true">✓</div><h3>Выберите спокойно</h3><p>Сравните предложения без звонков, уговоров и давления исполнителей.</p></article>
+          <article class="step"><div class="step-photo"><span class="step-num">01</span></div><h3>Расскажите, что нужно</h3><p>Заявка в удобной форме: мойка, детейлинг, удобное время и район.</p></article>
+          <article class="step"><div class="step-photo"><span class="step-num">02</span></div><h3>Получите варианты</h3><p>Менеджер вручную подберёт исполнителей по локации, времени и цене.</p></article>
+          <article class="step"><div class="step-photo"><span class="step-num">03</span></div><h3>Выберите спокойно</h3><p>Сравните предложения без звонков, уговоров и давления исполнителей.</p></article>
         </div>
       </div>
     </section>
@@ -65,7 +183,7 @@
 
     <section class="options section-pad" id="options" aria-labelledby="options-title"><div class="container"><div class="options-head"><div><p class="eyebrow light"><span class="eyebrow-line"></span>ЕЩЁ БОЛЬШЕ ВОЗМОЖНОСТЕЙ</p><h2 id="options-title">Заявки и <em>закупки.</em></h2></div><p>Подберите исполнителя сами или объединитесь с другими автовладельцами ради выгодной покупки.</p></div><div class="option-list"><article class="option-row"><div class="option-number">01</div><div><h3>Прямые заявки</h3><p>Публикуете запрос без посредников и агрегаторской комиссии. Верифицированные исполнители откликаются со своей ценой, а вы выбираете лучшее предложение.</p></div><a href="https://shmemka.github.io/sous/orders/#/new" data-goal="cta_orders" aria-label="Опубликовать заявку">Опубликовать заявку <span aria-hidden="true">↗</span></a></article><article class="option-row"><div class="option-number">02</div><div><h3>Коллективные закупки</h3><p>Автохимия и сопутствующие товары по оптовым ценам от производителей и дистрибьюторов. Объединяйтесь с другими клиентами.</p></div><a href="https://shmemka.github.io/sous/suppliers/#/purchases" data-goal="cta_suppliers" aria-label="Смотреть каталог закупок">Смотреть каталог закупок <span aria-hidden="true">↗</span></a></article></div></div></section>
 
-    <section class="faq section-pad" aria-labelledby="faq-title">
+    <section id="faq" class="faq section-pad" aria-labelledby="faq-title">
       <div class="container outcome-grid">
         <h2 id="faq-title">Частые вопросы</h2>
         <div>
@@ -96,6 +214,33 @@
     </section>
   </main>
 
-  <footer class="site-footer"><div class="container footer-top"><a class="brand" href="#top" aria-label="СОУС — наверх страницы"><span class="brand-mark">С<span class="brand-o">О</span>УС</span><span class="brand-caption">национальная экосистема<br>автоуслуг</span></a><p>Первая в стране экосистема автомойки и детейлинга, где мы стоим между вами и тем самым сервисом, куда лучше не заезжать.</p><a href="https://shmemka.github.io/sous/contacts/">Контакты</a> <a href="https://shmemka.github.io/sous/privacy/">Конфиденциальность</a> <a href="https://shmemka.github.io/sous/terms/">Условия</a> <a href="#top">Наверх ↑</a></div><div class="container footer-bottom"><span>© СОУС. Национальная экосистема автоуслуг</span></div></footer>
+<footer class="site-footer">
+    <div class="finish" aria-hidden="true">
+      <div class="sprint">
+        <svg viewBox="0 0 170 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="paint" x2="0" y2="1">
+              <stop stop-color="#ff9495"/><stop offset=".26" stop-color="#ec2635"/>
+              <stop offset=".68" stop-color="#ff1a28"/><stop offset="1" stop-color="#930311"/>
+            </linearGradient>
+            <g id="rim">
+              <circle r="11.5" fill="#06080d" stroke="#52565d"/>
+              <circle r="8" fill="#171c26" stroke="#a2aab5" stroke-width="1.5"/>
+              <path d="M0 -8V8M-8 0H8M-6 -6L6 6M-6 6L6 -6" stroke="#d3d9e3" stroke-width="1.5"/>
+              <circle r="2" fill="#ec2635"/>
+            </g>
+          </defs>
+          <path fill="#dc1524" d="M7 6h22l-1 4h-8l3 8h-4l-4-8H6z"/>
+          <path fill="url(#paint)" d="m9 31 4-13 25-4C53 7 61 4 77 4c18 0 27 5 42 13l25 4 14 6 6 10-17 1a14 14 0 0 0-28-2H51a14 14 0 0 0-28 1L9 35Z"/>
+          <path fill="#101620" d="M45 16C61 7 68 7 76 7l-4 9Zm32 0 3-9c11 0 19 3 31 10Z"/>
+          <path fill="#56040c" d="M52 32h64l-12-5-42 2-9-6Z"/>
+          <path d="M55 38h61M150 39h15" stroke="#c9d1da" stroke-width="1.4"/>
+          <path d="M145 24l12 4-7 1Z" fill="#fff"/><path d="M11 21h11l-2 2H10Z" fill="#ffd7c3"/>
+          <g transform="translate(37 34)"><use href="#rim" class="wheel"/></g>
+          <g transform="translate(133 34)"><use href="#rim" class="wheel"/></g>
+        </svg>
+      </div>
+    </div>
+    <div class="container footer-top"><a class="wordmark" href="#top" aria-label="СОУС — наверх страницы"><i></i>СОУС</a><p>Первая в стране экосистема автомойки и детейлинга, где мы стоим между вами и тем самым сервисом, куда лучше не заезжать.</p><a href="https://shmemka.github.io/sous/contacts/">Контакты</a> <a href="https://shmemka.github.io/sous/privacy/">Конфиденциальность</a> <a href="https://shmemka.github.io/sous/terms/">Условия</a> <a href="#top">Наверх ↑</a></div><div class="container footer-bottom"><span>© СОУС. Национальная экосистема автоуслуг</span></div></footer>
 </body>
 </html>

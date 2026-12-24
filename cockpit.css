@@ -1,0 +1,495 @@
+@font-face {
+  font-family: Onest; font-weight: 100 900; font-display: swap;
+  src: url(assets/fonts/onest-latin.woff2);
+}
+@font-face {
+  font-family: Onest; font-weight: 100 900; font-display: swap;
+  src: url(assets/fonts/onest-cyrillic.woff2);
+  unicode-range: U+0400-045F,U+2116;
+}
+@font-face {
+  font-family: Unbounded; font-weight: 200 900; font-display: swap;
+  src: url(assets/fonts/unbounded-latin.woff2);
+}
+@font-face {
+  font-family: Unbounded; font-weight: 200 900; font-display: swap;
+  src: url(assets/fonts/unbounded-cyrillic.woff2);
+  unicode-range: U+0400-045F,U+2116;
+}
+
+.cockpit {
+  --height: clamp(700px, 100svh, 1160px);
+  background: #070b13;
+  color: white;
+  height: var(--height);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  user-select: none;
+}
+.cockpit svg:not(.scale) {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cockpit :focus-visible { outline: 3px solid white; outline-offset: 5px }
+.track {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(#03081399, transparent 33%, transparent 93%, #05060877),
+    url(assets/cockpit.webp) center top / max(100%, var(--height) * 1.32) 100% no-repeat;
+  z-index: -1;
+}
+.track::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 20% 5% at 34% 39%, #addaff95, transparent),
+    radial-gradient(ellipse 20% 5% at 66% 39%, #addaff95, transparent),
+    radial-gradient(ellipse 52% 12% at 50% 40%, #91b6ff59, transparent);
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity .32s;
+}
+.beams .track::after { opacity: 1 }
+.beams .dashboard { filter: brightness(1.13) }
+.pit-bar, .instruments, .wordmark, .mobile-menu summary {
+  display: flex;
+  align-items: center;
+}
+.pit-bar {
+  justify-content: space-between;
+  position: relative;
+  z-index: 3;
+  padding: clamp(18px, 3.2svh, 40px) 4.4vw 0;
+}
+.wordmark {
+  font: 900 clamp(24px, 2.15vw, 40px)/1 var(--race);
+  letter-spacing: -.075em;
+  transform: skewX(-15deg);
+}
+.wordmark i {
+  width: 1.02em;
+  height: .79em;
+  background: repeating-linear-gradient(90deg, #ff2933 0 23%, transparent 23% 36%);
+  margin-right: .18em;
+}
+.instruments { gap: clamp(16px, 1.8vw, 32px) }
+.clock { font: 500 14px var(--race); letter-spacing: .05em; font-variant-numeric: tabular-nums }
+.lights, .motion-control, .menu-icon {
+  width: 46px; height: 46px;
+  color: #fff;
+  border-radius: 50%;
+  border: 1px solid #ffffff50;
+  background: #070b1170;
+  display: grid;
+  place-content: center;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.lights[hidden], .motion-control[hidden] { display: none }
+.lights svg { width: 24px }
+.lights:hover, .motion-control:hover, .mobile-menu summary:hover .menu-icon { background: #ffffff2a }
+.lights[aria-pressed=true] {
+  color: #abdeff;
+  background: #1466b45e;
+  box-shadow: inset 0 0 12px #579aff77, 0 0 20px #388cff7d;
+}
+.mobile-menu { position: relative }
+.mobile-menu summary {
+  gap: 14px;
+  list-style: none;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.mobile-menu summary::-webkit-details-marker { display: none }
+.menu-icon::before, .menu-icon::after {
+  content: "";
+  background: white;
+  width: 18px; height: 2px;
+  margin: 2px;
+  transition: transform .2s;
+}
+.mobile-menu[open] .menu-icon::before { transform: translateY(3px) rotate(45deg) }
+.mobile-menu[open] .menu-icon::after { transform: translateY(-3px) rotate(-45deg) }
+.mobile-menu nav {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: min(280px, 90vw);
+  background: #0c1018f7;
+  border: 1px solid #444854;
+  box-shadow: 0 14px 40px #000b;
+  padding: 8px 18px;
+  border-radius: 15px;
+}
+.mobile-menu nav a {
+  display: block;
+  padding: 13px 0;
+  font-weight: 600;
+  font-size: 15px;
+}
+.mobile-menu nav a + a { border-top: 1px solid #ffffff23 }
+.mobile-menu nav a:hover { color: #ff6268 }
+
+.pitch {
+  position: absolute;
+  top: 21%;
+  width: 100%;
+  transform: translateY(-50%);
+  text-align: center;
+  text-shadow: 0 4px 20px #03030a, 0 1px 5px #09091280;
+}
+.pitch h1 {
+  font: 800 min(4.44vw, var(--height) * .078)/1.07 var(--race);
+  transform: skewX(-11deg);
+  text-transform: uppercase;
+  letter-spacing: -.04em;
+  word-spacing: .095em;
+  margin-bottom: .28em;
+}
+.pitch p { font-size: clamp(17px, 1.45vw, 26px); margin: 0; line-height: 1.4 }
+
+/* The pod is a single 1983 × 793 photograph. Position the live dials in
+   its coordinate system so the needles stay on axis at any viewport. */
+.dashboard {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: filter .25s;
+}
+.cluster {
+  position: absolute;
+  width: min(96vw, var(--height) * 1.10);
+  aspect-ratio: 1983 / 793;
+  left: 50%;
+  top: 61%;
+  translate: -50% -50%;
+  filter: drop-shadow(0 10px 12px #000b);
+  container-type: inline-size;
+}
+.cluster::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url(assets/cluster.webp) center / 100% 100% no-repeat;
+  clip-path: url(#hood-outline);
+}
+.gauge {
+  position: absolute;
+  width: var(--diameter);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  display: block;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  color: #f6f7ff;
+  transition: filter .24s;
+}
+.gauge::after {
+  content: "";
+  position: absolute;
+  inset: 1%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse 52% 25% at var(--glint-x, 32%) var(--glint-y, 21%), #a9c5e529, transparent);
+  pointer-events: none;
+}
+.gauge:is(:hover, :focus-visible) { filter: brightness(1.25) }
+.tach { --diameter: 25.55%; left: 50%; top: 50.5%; z-index: 3 }
+.speed, .auxiliary { --diameter: 21.3%; z-index: 2 }
+.speed { left: 28.6%; top: 59.15%; mask-image: radial-gradient(ellipse 100% 100% at 150.4% 34%, transparent 64.5%, black 65%) }
+.auxiliary { left: 71.2%; top: 59.4%; mask-image: radial-gradient(ellipse 100% 100% at -49.5% 33%, transparent 64.5%, black 65%) }
+.oil-heat, .oil-pressure { --diameter: 15.5%; z-index: 1 }
+.oil-heat { left: 14.15%; top: 70%; mask-image: radial-gradient(ellipse 100% 100% at 143% 22%, transparent 75.6%, black 76%) }
+.oil-pressure { left: 85.25%; top: 70%; mask-image: radial-gradient(ellipse 100% 100% at -40.5% 22%, transparent 75.6%, black 76%) }
+.gauge:focus-visible { box-shadow: inset 0 0 0 2px #ffd873 }
+.scale {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: currentColor;
+  text-anchor: middle;
+  font: 700 20px Onest, sans-serif;
+}
+.scale .digit { font: 600 18px var(--race); text-shadow: 0 0 3px #a0bcff99 }
+.speed .digit { font: 800 17px Onest, sans-serif }
+.auxiliary .digit { font-size: 16px }
+.scale .tick { stroke: #f7e69a; stroke-width: 1.4 }
+.scale .major { stroke-width: 3.2; stroke: #ffefb0 }
+.scale .danger { stroke: #fe4426; stroke-width: 13; filter: drop-shadow(0 0 2px #f22400aa) }
+.scale .unit { font: 500 10px var(--race); fill: #d7dbe0 }
+.scale .dial-brand { font: 800 17px var(--race); transform: skewX(-13deg); fill: #b7babc; letter-spacing: -.5px }
+.scale .symbol { fill: none; stroke: #ebf1fa; stroke-width: 3; stroke-linejoin: round }
+.scale .lcd { fill: url(#lcd-ink); stroke: #080e17; stroke-width: 2; filter: drop-shadow(0 1px 1px #8fadd655) }
+.scale .screen {
+  font: 500 14px Onest, sans-serif;
+  font-variant-numeric: tabular-nums;
+  fill: #ecf7ff;
+  text-shadow: 0 0 4px #a3d8ff99;
+}
+.screen .readout { font: 600 34px Onest, sans-serif }
+.scale .dial-time, .scale .trip { font: 500 24px Onest, sans-serif; font-variant-numeric: tabular-nums }
+.scale .mini { font-size: 13px; letter-spacing: .5px }
+.beams .status { fill: #96d9ff }
+.beam-indicator { display: none; stroke: #95d7ff; fill: none; stroke-width: 2; filter: drop-shadow(0 0 2px #4598ff) }
+.beams:not(.show-info) .beam-indicator { display: block }
+.beams:not(.show-info) .status { transform: translateX(14px) }
+.redline .dial-brand { fill: #ff3927 }
+.pointer { filter: drop-shadow(1px 3px 2px #000d) }
+.hand { fill: #ffab04 }
+.hand-edge { fill: none; stroke: #ffea72; stroke-width: 1.3 }
+.hub { fill: #0c0c0e; filter: drop-shadow(1px 2px 2px #000a) }
+.hub-cap { fill: #252528; stroke: #404044; stroke-width: 1.3 }
+.shift {
+  position: absolute;
+  top: 11.6%;
+  left: 50%;
+  translate: -50% -50%;
+  display: flex;
+  gap: .38cqw;
+}
+.shift i {
+  width: .84cqw;
+  height: .62cqw;
+  border-radius: 40%;
+  background: radial-gradient(ellipse at 42% 23%, #5e5353, #361414 35%, #180607);
+  box-shadow: 0 1px 1px #403f40;
+}
+.shift i.lit {
+  background: #ffbc34;
+  box-shadow: 0 0 5px #ff8e04, inset 0 1px 2px white;
+}
+.shift i.lit:nth-child(n+7) { background: #ff1326; box-shadow: 0 0 7px red }
+
+/* Lower switch bank with a central starter. */
+.controls {
+  --start-size: clamp(90px, var(--height) * .14, 162px);
+  position: absolute;
+  width: min(93%, var(--height) * 1.23);
+  top: 86.8%;
+  left: 50%;
+  translate: -50% -50%;
+}
+.controls a { pointer-events: auto }
+.ignition {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: 1em;
+  font-size: var(--start-size);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.bezel {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 1em;
+  height: 1em;
+  border-radius: 50%;
+  background: #060607 url(assets/instruments.webp) right center / 200% 100% no-repeat;
+  box-shadow: 0 0 0 .025em #070708, 0 -.013em .014em .026em #53535a, 0 .05em .08em .04em #000;
+  transition: transform .18s, filter .22s;
+}
+
+.start {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 63.5%; height: 63.5%;
+  border-radius: 50%;
+  font: 600 .065em/1.26 var(--race);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: #fff;
+  text-shadow: 0 -.08em .08em #4b0000, 0 0 .36em #ffbdbd;
+  transition: box-shadow .22s, transform .15s;
+}
+.start strong { font-size: 1.65em; letter-spacing: -.025em }
+.start::after {
+  content: "";
+  position: absolute;
+  bottom: 17%;
+  width: 2em; height: .21em;
+  border-radius: 5px;
+  background: #fff;
+  box-shadow: 0 0 .5em #fff, 0 0 .12em .12em #ff6d6d;
+}
+.start-label {
+  position: absolute;
+  top: 108%;
+  display: flex;
+  align-items: center;
+  gap: .65em;
+  font: 700 clamp(14px, .135em, 21px) Onest, sans-serif;
+  white-space: nowrap;
+  text-shadow: 0 2px 4px #000;
+}
+.start-label::before, .start-label::after {
+  content: "";
+  height: .68em; width: .85em;
+  background: #ff3039;
+  clip-path: polygon(0 0,25% 0,56% 50%,25% 100%,0 100%,31% 50%,0 0,44% 0,69% 0,100% 50%,69% 100%,44% 100%,75% 50%,44% 0);
+}
+.start-label::after { transform: scaleX(-1) }
+.ignition:is(:hover, :focus-visible) .bezel, .starting .bezel { filter: brightness(1.18) }
+.ignition:is(:hover, :focus-visible) .start, .starting .start {
+  box-shadow: inset 0 0 1.3em #ff3f3c, 0 0 1.6em #ff0000dd;
+}
+.ignition:active .bezel, .starting .bezel { transform: translateY(2%) scale(.97) }
+.starting .track::after { opacity: 1 }
+
+/* One bank of spring-loaded keys */
+.switches {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) max(168px, 22%) repeat(3, minmax(0, 1fr));
+  padding: 8px;
+  gap: 4px;
+  border-radius: 22px;
+  background: linear-gradient(90deg, #030405 35%, transparent 46% 54%, #030405 65%);
+}
+.switches a:nth-child(4) { grid-column: 5 }
+.switches a {
+  position: relative;
+  flex: 1;
+  text-align: center;
+  padding: 0 2px .75em;
+  height: clamp(74px, var(--height) * .098, 110px);
+  display: flex;
+  flex-direction: column;
+  gap: .25em;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(12px, .93vw, 17px);
+  font-weight: 600;
+  color: #f7f7fa;
+  text-shadow: 0 2px 2px #000;
+  background: #08090d url(assets/rocker.webp) center / 100% 100% no-repeat;
+  border-radius: 6px;
+  box-shadow: 0 3px 1px #141416, 0 5px 3px #000;
+  transition: color .18s, transform .16s, filter .2s;
+}
+
+.switches svg { width: clamp(23px, 3svh, 33px); filter: drop-shadow(0 2px 2px black) }
+.switches a::after {
+  content: "";
+  position: absolute;
+  bottom: 15%;
+  width: 17%;
+  height: 2%;
+  border-radius: 100%;
+  background: #ff8875;
+  box-shadow: 0 0 9px 2px red;
+  opacity: 0;
+  transition: opacity .2s;
+}
+.switches a:is(:hover, :focus-visible)::after { opacity: 1 }
+.switches a:is(:hover, :focus-visible) { filter: brightness(1.35); transform: translateY(-2px) }
+.switches a:is(:hover, :focus-visible) svg { color: #ff444f }
+.switches a:active { transform: translateY(4px) }
+.return-dash:not([hidden]) {
+  position: fixed;
+  z-index: 4;
+  right: max(12px, 2vw);
+  bottom: max(16px, env(safe-area-inset-bottom));
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: linear-gradient(150deg, #31353c, #080a0f);
+  border-radius: 50%;
+  box-shadow: inset 0 1px 3px #ffffff90, 0 0 0 2px #121319, 0 0 0 3px #656771, 0 6px 12px #0005;
+}
+.return-dash:hover { filter: brightness(1.3) }
+
+@media (max-aspect-ratio: 6/5) {
+  .cockpit { --height: clamp(700px, 100svh, 135vw) }
+  .pitch h1 { font-size: min(7.5vw, var(--height) * .062) }
+  .pitch h1 span { display: block }
+
+}
+@media (max-width: 760px) {
+  .cockpit { --height: clamp(680px, 100svh, 960px) }
+  .pit-bar { padding: 16px 5vw 0 }
+  .instruments { gap: 12px }
+  .clock { display: none }
+  .menu-icon, .lights, .motion-control { width: 42px; height: 42px }
+  .mobile-menu summary { gap: 8px; font-size: 14px }
+  .pitch { top: 20% }
+  .pitch h1 { font-size: min(8.65vw, var(--height) * .062); line-height: 1.08 }
+  .pitch h1 span { display: block }
+  .pitch p { font-size: clamp(14px, 3.6vw, 18px); margin: 12px auto 0; width: 94%; text-wrap: balance }
+}
+
+@media (max-width: 965px) {
+  .cluster { top: 60%; width: min(106vw, var(--height) * 1.08) }
+  .controls { width: 98% }
+  .switches { gap: 2px; padding: 5px }
+  .switches a { font-size: clamp(10px, 1.29vw, 13px) }
+  .switches svg { width: 24px }
+  .start-label { font-size: 13px }
+}
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .cluster { width: min(110vw, var(--height) * .91); top: 57.2% }
+  .controls { top: 85%; --start-size: min(14vw, var(--height) * .126) }
+  .switches { grid-template-columns: repeat(2, 1fr) max(115px, 23%) repeat(2, 1fr); gap: 4px }
+  .switches a { height: calc(var(--height) * .085); font-size: 11px }
+  .switches a:nth-child(3) { grid-column: 4 / 6 }
+  .switches a:nth-child(4) { grid-column: 1 / 3 }
+  .switches a:nth-child(5) { grid-column: 4 }
+  .start-label { font-size: 13px; white-space: normal; text-align: center; line-height: 1.1 }
+  .start-label::before, .start-label::after { display: none }
+}
+@media (max-width: 600px) {
+  .track {
+    background:
+      linear-gradient(#0206134d, transparent 25%),
+      url(assets/cockpit-portrait.webp) center top / 100% 114% no-repeat;
+  }
+  .track::after { transform: translateY(-4%) }
+  .pitch { top: 18.5% }
+  .pitch h1 { font-size: min(8.65vw, var(--height) * .053) }
+  .pitch p { margin-top: 8px }
+  .cluster { top: 51.4%; width: min(111vw, var(--height) * .704) }
+  .controls { top: 87%; width: 93%; --start-size: min(25vw, var(--height) * .112) }
+  .ignition { top: calc(-1 * var(--height) * .064); width: max-content; display: flex; gap: .14em; border-radius: 50px }
+  .start-label { position: static; white-space: nowrap; font-size: clamp(15px, 4vw, 19px); gap: .6em }
+  .start-label::after { display: block }
+  .switches {
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    background: #030405;
+    border-radius: 14px;
+    padding: 6px;
+  }
+  .switches a:nth-child(n) { grid-column: auto }
+  .switches a { font-size: clamp(11px, 3vw, 14px); height: calc(var(--height) * .083) }
+  .switches svg { width: min(23px, 3svh) }
+  .scale .status { font-size: 16px }
+  .scale .unit { font-size: 13px }
+  .scale .mini { font-size: 16px }
+  .speed .digit { font-size: 17px }
+}
+@media (max-width: 600px) and (max-height: 679px) {
+  .cockpit { --height: max(568px, 100svh) }
+  .pit-bar { padding-top: 6px }
+  .pitch p { font-size: 12px; margin-top: 4px }
+  .switches a { font-size: 11px; padding-bottom: 5px; gap: 0 }
+  .switches svg { width: 17px }
+  .controls { --start-size: calc(var(--height) * .104) }
+}
